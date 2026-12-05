@@ -4,6 +4,23 @@ A dependency-free Python importer for the European Central Bank's daily euro
 reference exchange rates. It stores rates for NOK, SEK, PLN, RON, DKK, and CZK
 in SQLite as units of the target currency per EUR.
 
+## Web interface
+
+Create and activate a virtual environment, install Streamlit, and start the
+single-page web app from the repository root:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run fx_rates/app.py
+```
+
+The page can sync ECB rates, look up a rate for a date, convert between any
+stored currencies, and chart the historical rate. Rates for dates without an
+ECB observation use the latest prior observation. The interface uses the same
+`FX_RATES_DB` setting as the command-line importer.
+
 ## Initial historical load
 
 Python 3.10 or later is required. From the repository root, run:

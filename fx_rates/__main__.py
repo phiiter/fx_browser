@@ -1,18 +1,10 @@
 """Command-line entry point for the FX rate importer."""
 
 import argparse
-import os
-from datetime import date, timedelta
 from pathlib import Path
 
-from . import START_DATE
-from .database import initialize_database, latest_rate_date, upsert_rates
-from .ingest import fetch_rates
-
-
-DEFAULT_DATABASE = Path(
-    os.environ.get("FX_RATES_DB", "data/fx_rates.sqlite3")  # try to use env var, otherwise default to data/fx_rates.sqlite3
-)
+from .database import DEFAULT_DATABASE
+from .sync import sync_rates
 
 
 def main() -> int:
@@ -28,18 +20,9 @@ def main() -> int:
         )
     args = parser.parse_args()
 
-    initialize_database(args.database)
-    latest_rate_dt = latest_rate_date(args.database) # use this to determine if the db is empty
-    if args.command == "backfill" or latest_rate_dt is None: # backfill or empty db
-        start_date = date.fromisoformat(START_DATE)
-    else: # sync
-        start_date = max(
-            date.fromisoformat(START_DATE),
-            date.fromisoformat(latest_rate_dt) - timedelta(days=7), # backfill 7 days to catch any ECB's late revisions
-        )
-
-    observations = fetch_rates(start_date)
-    written = upsert_rates(args.database, observations) # returns the number of rows written to the database
+    start_date, observations, written = sync_rates(
+        args.database, backfill=args.command == "backfill"
+    )
     print(
         f"Loaded {written} ECB observations from {start_date} "
         f"through {max(obs.rate_date for obs in observations)} "

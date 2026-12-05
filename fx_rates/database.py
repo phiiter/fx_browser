@@ -1,5 +1,6 @@
 """SQLite persistence for daily FX rate facts."""
 
+import os
 import sqlite3
 from contextlib import closing
 from datetime import datetime, timezone
@@ -7,6 +8,11 @@ from pathlib import Path
 from typing import Iterable
 
 from .ingest import RateObservation
+
+
+DEFAULT_DATABASE = Path(
+    os.environ.get("FX_RATES_DB", "data/fx_rates.sqlite3")
+)
 
 
 SCHEMA = """
