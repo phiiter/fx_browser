@@ -37,10 +37,13 @@ def build_pair_history(
 
 st.set_page_config(page_title="FX Rates", page_icon="💱", layout="wide")
 initialize_database(DEFAULT_DATABASE)
-sync_rates(DEFAULT_DATABASE)
 
 st.title("💱 FX Rates")
 st.caption("Daily ECB reference rates. Non-EUR pairs are calculated via EUR.")
+
+# Sync rates on app load
+with st.spinner("Syncing rates from the ECB..."):  # shows a spinner while syncing rates
+    sync_rates(DEFAULT_DATABASE)
 
 rates = load_rate_history()
 
