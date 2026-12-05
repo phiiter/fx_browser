@@ -9,10 +9,7 @@ from typing import Iterable
 
 from .ingest import RateObservation
 
-
-DEFAULT_DATABASE = Path(
-    os.environ.get("FX_RATES_DB", "data/fx_rates.sqlite3")
-)
+DEFAULT_DATABASE = Path(os.environ.get("FX_RATES_DB", "data/fx_rates.sqlite3"))
 
 
 SCHEMA = """
@@ -21,9 +18,7 @@ CREATE TABLE IF NOT EXISTS fact_daily_fx_rate (
         length(rate_date) = 10 AND date(rate_date) IS NOT NULL
     ),
     base_currency TEXT NOT NULL CHECK (base_currency = 'EUR'),
-    quote_currency TEXT NOT NULL CHECK (
-        quote_currency IN ('NOK', 'SEK', 'PLN', 'RON', 'DKK', 'CZK')
-    ),
+    quote_currency TEXT NOT NULL CHECK (length(quote_currency) = 3),
     rate REAL NOT NULL CHECK (rate > 0),
     source TEXT NOT NULL CHECK (source = 'ECB'),
     retrieved_at TEXT NOT NULL,
