@@ -13,7 +13,9 @@ def sync_rates(
 ) -> tuple[date, list[RateObservation], int]:
     initialize_database(database)
     latest = latest_rate_date(database)
-    if backfill or latest is None:
+    if (
+        backfill or latest is None
+    ):  # run backfill if requested or if no rates are stored yet
         start_date = date.fromisoformat(START_DATE)
     else:
         start_date = max(
