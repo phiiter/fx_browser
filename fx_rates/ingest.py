@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 
 from . import CURRENCIES, ECB_DATA_URL
 
-
+# create an immutable data container class for rates
 @dataclass(frozen=True)
 class RateObservation:
     rate_date: date
