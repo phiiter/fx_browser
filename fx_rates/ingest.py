@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Petteri Silvanto
 """ECB SDMX CSV retrieval and validation."""
 
 import csv
@@ -11,6 +12,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from . import CURRENCIES, ECB_DATA_URL
+
 
 # create an immutable data container class for rates
 @dataclass(frozen=True)
@@ -56,7 +58,9 @@ def parse_ecb_csv(csv_text: str, start_date: date) -> list[RateObservation]:
         try:
             rate_date = date.fromisoformat(row["TIME_PERIOD"])
         except ValueError as error:
-            raise ValueError(f"Invalid ECB observation date: {row['TIME_PERIOD']}") from error
+            raise ValueError(
+                f"Invalid ECB observation date: {row['TIME_PERIOD']}"
+            ) from error
         if rate_date.isoformat() != row["TIME_PERIOD"] or rate_date < start_date:
             raise ValueError(f"Unexpected ECB observation date: {row['TIME_PERIOD']}")
 
@@ -74,9 +78,7 @@ def parse_ecb_csv(csv_text: str, start_date: date) -> list[RateObservation]:
         if observation_key in seen:
             raise ValueError(f"Duplicate ECB observation: {rate_date} {currency}")
         seen.add(observation_key)
-        observations.append(
-            RateObservation(rate_date, currency, float(decimal_rate))
-        )
+        observations.append(RateObservation(rate_date, currency, float(decimal_rate)))
     return observations
 
 

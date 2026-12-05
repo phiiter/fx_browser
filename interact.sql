@@ -1,4 +1,5 @@
 
+-- Copyright (c) 2026 Petteri Silvanto
 -- To interact with the database:
 -- 1. Open a terminal
 -- 2. Run the command: sqlite3 <path_to_your_database_file>, i.e. sqlite3 data/fx_rates.sqlite3

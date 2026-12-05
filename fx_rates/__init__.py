@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Petteri Silvanto
 """Import daily euro reference exchange rates from the ECB."""
 
 START_DATE = "2020-01-01"

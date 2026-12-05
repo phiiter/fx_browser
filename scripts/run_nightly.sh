@@ -1,4 +1,5 @@
 #!/bin/sh
+# Copyright (c) 2026 Petteri Silvanto
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)

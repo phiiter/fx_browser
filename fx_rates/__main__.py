@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Petteri Silvanto
 """Command-line entry point for the FX rate importer."""
 
 import argparse

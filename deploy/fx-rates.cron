@@ -1,2 +1,3 @@
+# Copyright (c) 2026 Petteri Silvanto
 CRON_TZ=Europe/Oslo
 0 3 * * * /ABSOLUTE/PATH/TO/fx_browser/scripts/run_nightly.sh

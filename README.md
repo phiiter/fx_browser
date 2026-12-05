@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2026 Petteri Silvanto -->
+
 # ECB daily FX rates
 
 A dependency-free Python importer for the European Central Bank's daily euro

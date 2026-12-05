@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Petteri Silvanto
 """Shared daily-rate synchronization workflow."""
 
 from datetime import date, timedelta

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Petteri Silvanto
 """SQLite persistence for daily FX rate facts."""
 
 import os

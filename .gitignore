@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Petteri Silvanto
 __pycache__/
 *.py[cod]
 data/*.sqlite3

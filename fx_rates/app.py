@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Petteri Silvanto
 """Single-page Streamlit interface for ECB daily FX rates."""
 
 import sqlite3
