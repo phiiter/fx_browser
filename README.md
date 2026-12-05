@@ -2,7 +2,9 @@
 
 A dependency-free Python importer for the European Central Bank's daily euro
 reference exchange rates. It stores rates for NOK, SEK, PLN, RON, DKK, and CZK
-in SQLite as units of the target currency per EUR.
+in SQLite as units of the target currency per EUR. 
+
+You can add support for other currencies by adding them to the list in __init__.py. Delete the sqlite file when editing the currencies list to force a full history rebuild.
 
 ## Web interface
 
