@@ -55,8 +55,10 @@ The `fact_daily_fx_rate` table has one row per date, base currency, and quote
 currency. Its primary key prevents duplicate observations; `rate` is the ECB
 reference rate and `retrieved_at` records when this importer last loaded it.
 
-The importer uses the ECB SDMX `EXR` dataflow and daily (`D`) series with the
+The importer uses the ECB SDMX RESTful API `EXR` dataflow and daily (`D`) series with the
 `SP00.A` reference-rate dimensions. Non-business days have no observation.
+
+You'll find more information on ECB API here: https://data.ecb.europa.eu/help/api/useful-tips
 
 ## Tests
 
