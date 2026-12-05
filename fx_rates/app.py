@@ -10,7 +10,6 @@ from fx_rates import CURRENCIES
 from fx_rates.database import DEFAULT_DATABASE, initialize_database
 from fx_rates.sync import sync_rates
 
-
 CURRENCY_OPTIONS = ("EUR", *CURRENCIES)
 
 
@@ -30,9 +29,7 @@ def load_rate_history() -> pd.DataFrame:
 def build_pair_history(
     rates: pd.DataFrame, base_currency: str, quote_currency: str
 ) -> pd.DataFrame:
-    wide_rates = rates.pivot(
-        index="rate_date", columns="quote_currency", values="rate"
-    )
+    wide_rates = rates.pivot(index="rate_date", columns="quote_currency", values="rate")
     wide_rates["EUR"] = 1.0
     pair_rates = wide_rates[quote_currency] / wide_rates[base_currency]
     return pair_rates.dropna().rename("rate").reset_index()
@@ -40,25 +37,12 @@ def build_pair_history(
 
 st.set_page_config(page_title="FX Rates", page_icon="💱", layout="wide")
 initialize_database(DEFAULT_DATABASE)
+sync_rates(DEFAULT_DATABASE)
 
 st.title("💱 FX Rates")
 st.caption("Daily ECB reference rates. Non-EUR pairs are calculated via EUR.")
 
-if st.button("Sync rates", type="primary"):
-    try:
-        with st.spinner("Syncing rates from the ECB..."):
-            start_date, observations, written = sync_rates(DEFAULT_DATABASE)
-        st.success(
-            f"Loaded {written} observations from {start_date} through "
-            f"{max(item.rate_date for item in observations)}."
-        )
-    except (OSError, RuntimeError, ValueError, sqlite3.Error) as error:
-        st.error(f"Could not sync rates: {error}")
-
 rates = load_rate_history()
-if rates.empty:
-    st.info("No rates are stored yet. Select **Sync rates** to load them.")
-    st.stop()
 
 available_dates = rates["rate_date"].dt.date
 first_date = available_dates.min()
@@ -87,9 +71,7 @@ selected_date = selection_columns[2].date_input(
 )
 
 pair_history = build_pair_history(rates, base_currency, quote_currency)
-eligible_rates = pair_history[
-    pair_history["rate_date"].dt.date <= selected_date
-]
+eligible_rates = pair_history[pair_history["rate_date"].dt.date <= selected_date]
 
 st.subheader(f"{base_currency} → {quote_currency}")
 if eligible_rates.empty:
@@ -116,9 +98,7 @@ else:
         (base_currency, quote_currency),
         horizontal=True,
     )
-    target_currency = (
-        quote_currency if direction == base_currency else base_currency
-    )
+    target_currency = quote_currency if direction == base_currency else base_currency
     with st.form("currency_converter"):
         amount = st.number_input(
             f"Amount in {direction}",
@@ -168,3 +148,16 @@ st.line_chart(
     x_label="Date",
     y_label=f"{quote_currency} per {base_currency}",
 )
+
+# # Uncomment this if you want to show sync rates button in the app
+# # it might not be necessary since rates are syncing automatically on app load
+# if st.button("Sync rates", type="primary"):
+#     try:
+#         with st.spinner("Syncing rates from the ECB..."):
+#             start_date, observations, written = sync_rates(DEFAULT_DATABASE)
+#         st.success(
+#             f"Loaded {written} observations from {start_date} through "
+#             f"{max(item.rate_date for item in observations)}."
+#         )
+#     except (OSError, RuntimeError, ValueError, sqlite3.Error) as error:
+#         st.error(f"Could not sync rates: {error}")
