@@ -1,0 +1,2 @@
+CRON_TZ=Europe/Oslo
+0 3 * * * /ABSOLUTE/PATH/TO/fx_browser/scripts/run_nightly.sh
