@@ -9,7 +9,7 @@ provides a rate lookup, currency converter, and history chart.
 
 Rates are stored as units of quote currency per EUR for NOK, SEK, PLN, RON,
 DKK, CZK, and JPY. The supported currencies are listed in
-`fx_rates/__init__.py`.
+`fx_rates/__init__.py`. New currencies can be added simply by appending them to the list, however, deleting the db file is recommended to force a complete history rebuild (backfill). 
 
 Python 3.10 or later is required. The importer needs an internet connection to
 retrieve data from the ECB. Streamlit is required only for the web interface.
